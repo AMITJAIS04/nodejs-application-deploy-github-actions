@@ -1,3 +1,4 @@
+
 name: Deploy NodeJS Application to AWS EC2 server
 
 on:
@@ -6,20 +7,30 @@ on:
       - main
 
 jobs:
-  deploy:
+  build:
+    name: Build
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
 
+      - name: Build Docker Image
+        run: docker compose build
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
       - name: Deploy Via SSH
         uses: appleboy/ssh-action@v1.0.3
         with:
-          host: ${{ secrets.SSH_HOST}}
+          host: ${{ secrets.SSH_HOST }}
           username: ubuntu
-          key: ${{ secrets.SSH_KEY}}
-          script: | 
+          key: ${{ secrets.SSH_KEY }}
+          script: |
             cd /home/ubuntu/nodejs-application-deploy-github-actions
-            git pull
+            git pull origin main
             docker compose up -d --build
