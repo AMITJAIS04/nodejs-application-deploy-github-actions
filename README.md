@@ -1,187 +1,102 @@
-🚀 CI/CD Pipeline for Node.js Application Deployment using Docker & GitHub Actions
+🚀 Node.js Application Deployment using AWS EC2 & GitHub Actions
+
+<p align="center">
+<img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" />
+<img src="https://img.shields.io/badge/AWS-EC2-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white" />
+<img src="https://img.shields.io/badge/GitHub-Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" />
+<img src="https://img.shields.io/badge/CI%2FCD-Automation-success?style=for-the-badge" />
+</p>
 
 📌 Project Overview
 
-This project demonstrates the implementation of an automated CI/CD (Continuous Integration and Continuous Deployment) pipeline for a Node.js application using Docker, Docker Compose, GitHub Actions, and AWS EC2.
+This project demonstrates how to deploy a Node.js application on AWS EC2 using GitHub Actions for Continuous Integration and Continuous Deployment (CI/CD).
 
-The main objective is to automate the application build and deployment process, reduce manual intervention, and ensure consistent application deployment using DevOps practices.
+Whenever new code is pushed to the GitHub repository, GitHub Actions automates the deployment process to the EC2 server.
 
-🛠️ Technologies & Tools Used
-
-Technology
-
-Purpose
-
-Node.js
-
-Application runtime environment
-
-Docker
-
-Containerization of the application
-
-Docker Compose
-
-Container management and orchestration
-
-Git & GitHub
-
-Source code management
-
-GitHub Actions
-
-CI/CD pipeline automation
-
-AWS EC2
-
-Cloud-based application deployment
-
-Linux
-
-Server environment
-
+🛠️ Technologies Used
+Node.js – Backend application runtime.
+AWS EC2 – Cloud hosting server.
+GitHub – Source code management.
+GitHub Actions – CI/CD automation.
+Ubuntu Linux – Server operating system.
+Git – Version control.
+✨ Project Features
+Automated application deployment.
+CI/CD pipeline using GitHub Actions.
+Hosting Node.js application on AWS EC2.
+Automatic deployment whenever code is pushed to GitHub.
+Secure server connection using SSH.
+Reduced manual deployment efforts.
 🏗️ Project Architecture
-
-Developer → GitHub Repository → GitHub Actions → Docker Build → AWS EC2 → Running Node.js Application
-
-⚙️ Project Implementation
-
-1. Node.js Application
-
-Created a Node.js application.
-
-Configured application dependencies using package.json.
-
-Prepared the application for containerized deployment.
-
-2. Docker Containerization
-
-Created a Dockerfile to containerize the Node.js application.
-
-Used node:22-alpine as the base image.
-
-Installed application dependencies.
-
-Configured the application to run inside a Docker container.
-
-Ensured consistent application execution across environments.
-
-3. Docker Compose
-
-Created a docker-compose.yml configuration file.
-
-Configured application services and port mapping.
-
-Simplified container creation, startup, and management.
-
-Used Docker Compose commands to manage the application.
-
-4. CI/CD Pipeline Using GitHub Actions
-
-Implemented an automated CI/CD workflow using GitHub Actions.
-
-Continuous Integration (CI):
-
-Integrated GitHub Actions with the GitHub repository.
-
-Configured workflow automation using YAML.
-
-Automated the application build process.
-
-Used Docker to build the application image.
-
-Continuous Deployment (CD):
-
-Automated the deployment workflow for the application.
-
-Used AWS EC2 as the deployment environment.
-
-Deployed the containerized Node.js application.
-
-Verified application availability after deployment.
-
-5. AWS EC2 Deployment
-
-Launched an AWS EC2 instance.
-
-Prepared the Linux environment for application deployment.
-
-Configured Docker and required dependencies.
-
-Deployed the Node.js application using Docker.
-
-Verified the application through its accessible endpoint.
-
-🐳 Useful Docker Commands
-
-Build Docker Image:
-
-docker build -t node-app .
-
-Run Docker Container:
-
-docker run -d -p 3000:3000 --name node-app node-app
-
-Check Running Containers:
-
-docker ps
-
-View Docker Images:
-
-docker images
-
-Stop Container:
-
-docker stop node-app
-
-Remove Container:
-
-docker rm node-app
-
-🐳 Docker Compose Commands
-
-Start Application:
-
-docker compose up -d
-
-Check Running Services:
-
-docker compose ps
-
-View Application Logs:
-
-docker compose logs
-
-Stop Application:
-
-docker compose down
-
-🎯 Key Learnings
-
-Hands-on experience with Docker containerization.
-
-Understanding Docker images, containers, and Docker Compose.
-
-Implementing CI/CD automation using GitHub Actions.
-
-Understanding YAML-based workflow configuration.
-
-Automating application build and deployment.
-
-Deploying containerized applications on AWS EC2.
-
-Understanding real-world DevOps workflows and practices.
-
-📚 Skills Demonstrated
-
-Docker Docker Compose Git GitHub GitHub Actions CI/CD AWS EC2 Linux Node.js DevOps Automation
+text
+Developer
+    |
+    v
+GitHub Repository
+    |
+    v
+GitHub Actions
+    |
+    v
+CI/CD Workflow
+    |
+    v
+AWS EC2 Instance
+    |
+    v
+Node.js Application
+
+⚙️ Deployment Steps
+1. Launch AWS EC2 Instance
+Create an EC2 instance on AWS.
+Configure the security group.
+Connect to the instance using SSH.
+2. Install Required Dependencies
+
+Install Node.js, npm and Git on the EC2 instance.
+
+3. Clone GitHub Repository
+bash
+git clone https://github.com/AMITJAIS04/nodejs-application-deploy-github-actions.git
+
+4. Configure GitHub Actions
+Create a .github/workflows directory.
+Configure the GitHub Actions workflow file.
+Add required GitHub Secrets for secure deployment.
+5. Deploy Application
+Push code to the GitHub repository.
+GitHub Actions automatically triggers the workflow.
+The workflow deploys the application to the EC2 instance.
+🔄 CI/CD Pipeline
+
+The deployment process follows these steps:
+
+Developer pushes code to GitHub.
+GitHub Actions detects the new commit.
+The workflow starts automatically.
+GitHub Actions connects to the EC2 instance.
+The application is updated on the EC2 server.
+🔐 Security
+SSH-based server authentication.
+GitHub Secrets for sensitive credentials.
+AWS Security Groups to control inbound traffic.
+No credentials stored directly in the source code.
+📂 GitHub Repository
+
+Project Link:
+
+Node.js Application Deployment using GitHub Actions
 
 👨‍💻 Author
 
-Amit Jaiswar
+Amit Jaiswal
 
-Cloud & Infrastructure | Aspiring DevOps Engineer
+GitHub: @AMITJAIS04
 
-LinkedIn: https://linkedin.com/in/amit-jais04
+🎯 Conclusion
 
-⭐ If you find this project useful, feel free to explore the repository and share your feedback!
+This project demonstrates an automated CI/CD deployment pipeline using GitHub Actions and AWS EC2.
+
+It helps reduce manual deployment efforts, improve deployment efficiency, and automate the application delivery process.
+
+⭐ If you find this project useful, feel free to star the repository!
