@@ -27,6 +27,13 @@ Hosting Node.js application on AWS EC2.
 Automatic deployment whenever code is pushed to GitHub.
 Secure server connection using SSH.
 Reduced manual deployment efforts.
+🎨 Website Design & UI Enhancements
+Modern dark theme with gradient backgrounds.
+Responsive design for desktop and mobile.
+Added project overview and technology cards.
+Improved UI using HTML and CSS.
+Added deployment status and developer credit.
+Successfully deployed the updated design on AWS EC2.
 🏗️ Project Architecture
 text
 Developer
